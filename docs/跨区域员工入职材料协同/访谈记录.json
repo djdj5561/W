@@ -1,0 +1,35 @@
+{
+  "project": "跨区域员工入职材料协同",
+  "company_context": "上海外服（集团）有限公司（FDE 合成场景）",
+  "recorded_on": "2026-11-19",
+  "source_type": "FDE 训练中心在线模拟访谈；合成训练资料",
+  "verification_status": "待真实业务样本与原始记录核验",
+  "participants": [
+    {
+      "name": "林亦舟",
+      "role": "一线服务专员",
+      "persona_type": "合成角色",
+      "interview_scope": "现场操作与异常处理"
+    }
+  ],
+  "records": [
+    {
+      "record_id": "人力资源-005",
+      "record_type": "业务事件样本",
+      "question": "能给我一个具体的异常或失败例子吗？",
+      "answer_summary": "模拟情境：员工跨城调动后，旧服务单仍向原区域催件。一线需比对服务单原始版本与当前区域，标记疑似失效催件。角色称错误催件会重复打扰同事、拖慢材料收集并影响可追溯性；责任划分和关单不在其权限内，需流程与业务角色确认。",
+      "evidence_refs": ["人力资源-005"],
+      "evidence_nature": "合成记录，未提供真实单据",
+      "verification_status": "待核验"
+    },
+    {
+      "record_id": "人力资源-004",
+      "record_type": "访谈事实记录",
+      "question": "这条旧服务单有没有可核对的单据编号、版本和时间记录？",
+      "answer_summary": "统一单据编号、版本号和时间戳是否存在尚未核实；需检查系统实际字段。若版本记录不全，一线可能依赖催件内容与区域清单倒推。单号、版本、时间作为最小核对项仅为待验证假设，需数字化工程师与审核质量角色确认。",
+      "evidence_refs": ["人力资源-004", "人力资源-005"],
+      "evidence_nature": "合成记录，字段现状未核实",
+      "verification_status": "待核验"
+    }
+  ]
+}
