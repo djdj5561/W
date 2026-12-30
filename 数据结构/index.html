@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f9">
+  <title>树下 · 评论空间</title>
+  <style>
+    :root{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#20242b;background:#f6f7f9;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#838b98;--line:#e9ebef;--green:#347c65;--green-soft:#eaf3ef;--paper:#fff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% -8%,#e6f0ec 0,transparent 34%),#f6f7f9}button,textarea{font:inherit}button{cursor:pointer}
+    .shell{max-width:1080px;margin:auto;padding:34px 30px 90px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}.brand{display:flex;gap:11px;align-items:center;font-size:16px;font-weight:700;letter-spacing:.03em}.brand-mark{width:34px;height:34px;border-radius:12px;background:#286b55;color:white;display:grid;place-items:center;font-size:18px}.top-note{font-size:12px;color:var(--muted)}
+    .hero{max-width:710px;margin:0 auto 36px}.eyebrow{color:var(--green);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.045em;line-height:1.18;margin:12px 0 11px;font-weight:650}.hero p{color:#69717d;line-height:1.75;margin:0;font-size:14px}
+    .layout{display:grid;grid-template-columns:minmax(0,710px) 230px;gap:44px;justify-content:center;align-items:start}.composer,.thread,.side-card{background:var(--paper);border:1px solid #eceef1;border-radius:14px;box-shadow:0 6px 24px #263b4210}.composer{padding:20px;margin-bottom:25px}.composer-head{display:flex;gap:12px;align-items:center;margin-bottom:15px}.avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:#edf3ef;color:#47745e;font-weight:650;font-size:13px}.author-name{font-weight:650;font-size:13px}.author-hint{font-size:11px;color:var(--muted);margin-top:3px}.composer textarea,.reply-box textarea{width:100%;min-height:94px;resize:vertical;border:0;outline:0;color:#252a31;line-height:1.65;font-size:14px;background:transparent}.composer textarea::placeholder,.reply-box textarea::placeholder{color:#a8afb8}.compose-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f1f3;padding-top:13px}.hint{font-size:11px;color:#a0a6af}.primary{border:0;border-radius:8px;padding:9px 16px;background:#286b55;color:white;font-size:12px;font-weight:650;transition:.15s}.primary:hover{background:#1f5947;transform:translateY(-1px)}.primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}.section-head h2{font-size:14px;margin:0;font-weight:680}.count{font-size:11px;color:var(--muted);font-weight:450;margin-left:7px}.sort{border:0;background:none;color:#818995;font-size:11px;padding:7px 4px}.thread{padding:0 20px}.comment{padding:20px 0;border-bottom:1px solid #f0f1f3}.comment:last-child{border:0}.comment-main{display:flex;gap:12px}.comment-body{min-width:0;flex:1}.comment-meta{display:flex;align-items:center;gap:8px;font-size:12px}.comment-meta strong{font-weight:650}.time{font-size:10px;color:#a5abb3}.comment-text{font-size:13px;color:#424954;line-height:1.8;margin:8px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:18px}.action{padding:0;border:0;background:none;color:#8a929d;font-size:11px;display:inline-flex;align-items:center;gap:5px}.action:hover,.action.liked{color:#397c64}.children{margin:15px 0 0 17px;padding-left:20px;border-left:1px solid #e8ece9}.children .comment{padding:12px 0}.children .avatar{width:30px;height:30px;font-size:11px}.children .comment-text{margin:6px 0 8px}.reply-box{margin:12px 0 2px;background:#f8f9fa;border:1px solid #edf0f0;border-radius:9px;padding:11px 12px}.reply-box textarea{min-height:50px;font-size:12px}.reply-foot{display:flex;justify-content:flex-end;gap:8px}.quiet{border:0;background:none;color:#858c95;font-size:11px;padding:7px}.reply-submit{padding:7px 12px;font-size:11px}.empty{padding:44px 20px;text-align:center;color:#9299a3;font-size:13px}.empty-icon{font-size:22px;margin-bottom:10px;color:#779784}
+    .side-card{padding:19px;margin-top:53px}.side-kicker{font-size:10px;color:#8a929c;letter-spacing:.09em;font-weight:650}.side-title{font-size:13px;font-weight:650;margin:9px 0 7px}.side-copy{font-size:11px;line-height:1.75;color:#7e8792;margin:0}.side-rule{height:1px;background:#eff0f2;margin:15px 0}.side-stat{display:flex;justify-content:space-between;color:#77818d;font-size:11px;margin:9px 0}.side-stat b{color:#303841;font-weight:600}.reset{border:0;padding:0;background:none;color:#9aa1aa;font-size:10px;margin-top:12px}.reset:hover{color:#aa514c}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);opacity:0;background:#242d2a;color:white;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:0 5px 18px #0002;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:830px){.layout{grid-template-columns:minmax(0,710px)}.side{display:none}.shell{padding:24px 20px 60px}.topbar{margin-bottom:43px}}@media(max-width:500px){.shell{padding:18px 14px 50px}.topbar{margin-bottom:37px}.top-note{font-size:10px}.composer{padding:15px}.thread{padding:0 15px}.comment{padding:16px 0}.children{margin-left:5px;padding-left:13px}.actions{gap:15px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar"><div class="brand"><span class="brand-mark">枝</span><span>树下</span></div><span class="top-note">一处慢慢交流的角落</span></nav>
+    <header class="hero"><div class="eyebrow">A LITTLE SPACE TO SHARE</div><h1>好想法，值得一层层聊下去。</h1><p>留下你的想法，也接住别人的回应。每一条评论都可以继续生长，长成一棵属于大家的讨论树。</p></header>
+    <div class="layout">
+      <section aria-label="评论区">
+        <form class="composer" id="mainForm"><div class="composer-head"><span class="avatar">你</span><div><div class="author-name">访客</div><div class="author-hint">开启一段友善的讨论</div></div></div><textarea id="mainInput" maxlength="1000" placeholder="此刻，你想分享什么？"></textarea><div class="compose-foot"><span class="hint">⌘ / Ctrl + Enter 发布</span><button class="primary" type="submit" id="mainSubmit" disabled>发布评论 ↗</button></div></form>
+        <div class="section-head"><h2>大家在聊 <span class="count" id="count">0 条评论</span></h2><button class="sort" id="sortBtn" type="button">最新发布 ↓</button></div>
+        <div class="thread" id="thread"></div>
+      </section>
+      <aside class="side"><div class="side-card"><div class="side-kicker">DISCUSSION NOTE</div><div class="side-title">让对话保持温度</div><p class="side-copy">好奇地倾听，坦诚地表达。不同的想法在这里相遇，也可以彼此照亮。</p><div class="side-rule"></div><div class="side-stat"><span>评论总数</span><b id="sideCount">0</b></div><div class="side-stat"><span>讨论分支</span><b id="branchCount">0</b></div><button class="reset" id="resetBtn" type="button">清空本地评论</button></div></aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const KEY='shuxia-comments-v1';
+  const starter=[
+    {id:'seed-a',name:'林间来信',text:'最近在读一本关于城市树木的书。作者说，树的根系会在地下彼此连接，分享水分和养分。突然觉得评论区也有点像这样：一条想法长出新的枝桠，大家在看不见的地方互相回应。',time:Date.now()-7200000,likes:12,liked:false,replies:[{id:'seed-a1',name:'晚风',text:'喜欢这个比喻。好的讨论确实会让一个人的想法变成很多人的养分。',time:Date.now()-5100000,likes:4,liked:false,replies:[{id:'seed-a1a',name:'林间来信',text:'是呀，尤其是那些温柔又具体的补充。',time:Date.now()-3600000,likes:2,liked:false,replies:[]}]}]},
+    {id:'seed-b',name:'纸上散步',text:'今天下班绕远路走回家，发现小区里那棵老银杏已经开始变黄。很多平常没注意到的事，慢一点就看见了。',time:Date.now()-1800000,likes:7,liked:false,replies:[{id:'seed-b1',name:'小满',text:'我也喜欢秋天的银杏叶，像一封封小小的信。',time:Date.now()-900000,likes:1,liked:false,replies:[]}]},
+    {id:'seed-c',name:'拾光的人',text:'如果给今天留一句话，你会写什么？',time:Date.now()-300000,likes:3,liked:false,replies:[]}
+  ];
+  const $=s=>document.querySelector(s), thread=$('#thread'), form=$('#mainForm'), input=$('#mainInput');let comments, newest=true, toastTimer;
+  try{const saved=localStorage.getItem(KEY);comments=saved?JSON.parse(saved):starter}catch{comments=starter}
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shortName=n=>[...n][0]||'友';
+  const ago=t=>{const m=Math.max(0,Math.floor((Date.now()-t)/60000));if(m<1)return '刚刚';if(m<60)return m+' 分钟前';const h=Math.floor(m/60);if(h<24)return h+' 小时前';const d=Math.floor(h/24);return d<30?d+' 天前':new Date(t).toLocaleDateString('zh-CN')};
+  const total=nodes=>nodes.reduce((n,c)=>n+1+total(c.replies||[]),0);
+  const flatten=nodes=>nodes.flatMap(c=>[c,...flatten(c.replies||[])]);
+  const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(comments))}catch{notify('浏览器存储不可用，本次更改不会保存')}};
+  const notify=msg=>{const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)};
+  function find(id,nodes=comments){for(const c of nodes){if(c.id===id)return c;const found=find(id,c.replies||[]);if(found)return found}return null}
+  function remove(id,nodes=comments){const i=nodes.findIndex(c=>c.id===id);if(i>=0){nodes.splice(i,1);return true}return nodes.some(c=>remove(id,c.replies||[]))}
+  function renderNode(c){return `<article class="comment" data-id="${esc(c.id)}"><div class="comment-main"><span class="avatar">${esc(shortName(c.name))}</span><div class="comment-body"><div class="comment-meta"><strong>${esc(c.name)}</strong><span class="time">${ago(c.time)}</span></div><div class="comment-text">${esc(c.text)}</div><div class="actions"><button class="action ${c.liked?'liked':''}" data-action="like" data-id="${esc(c.id)}">${c.liked?'♥':'♡'} ${c.likes||0}</button><button class="action" data-action="reply" data-id="${esc(c.id)}">↳ 回复</button><button class="action" data-action="delete" data-id="${esc(c.id)}">删除</button></div></div></div>${c.replies?.length?`<div class="children">${c.replies.map(renderNode).join('')}</div>`:''}</article>`}
+  function render(){if(newest)comments.sort((a,b)=>b.time-a.time);const n=total(comments);$('#count').textContent=n+' 条评论';$('#sideCount').textContent=n;$('#branchCount').textContent=comments.length;thread.innerHTML=comments.length?comments.map(renderNode).join(''):'<div class="empty"><div class="empty-icon">✳</div>还没有评论，来写下第一句吧。</div>';persist()}
+  function make(text){return {id:crypto.randomUUID?.()||String(Date.now())+Math.random(),name:'访客',text:text.trim(),time:Date.now(),likes:0,liked:false,replies:[]}}
+  function setSubmit(){ $('#mainSubmit').disabled=!input.value.trim() }
+  input.addEventListener('input',setSubmit);input.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();form.requestSubmit()}});
+  form.addEventListener('submit',e=>{e.preventDefault();if(!input.value.trim())return;comments.unshift(make(input.value));input.value='';setSubmit();newest=true;$('#sortBtn').textContent='最新发布 ↓';render();notify('评论已发布')});
+  thread.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const {id,action}=b.dataset,c=find(id);if(!c)return;if(action==='like'){c.liked=!c.liked;c.likes=Math.max(0,(c.likes||0)+(c.liked?1:-1));render()}else if(action==='reply'){const old=thread.querySelector(`[data-reply-for="${CSS.escape(id)}"]`);if(old){old.remove();return}thread.querySelectorAll('.reply-box').forEach(x=>x.remove());const box=document.createElement('form');box.className='reply-box';box.dataset.replyFor=id;box.innerHTML='<textarea maxlength="1000" placeholder="写下你的回应…"></textarea><div class="reply-foot"><button type="button" class="quiet" data-cancel>取消</button><button class="primary reply-submit" disabled>回复</button></div>';b.closest('.comment-body').append(box);const ta=box.querySelector('textarea'),submit=box.querySelector('button[type="submit"]');ta.focus();ta.addEventListener('input',()=>submit.disabled=!ta.value.trim());box.addEventListener('click',ev=>{if(ev.target.closest('[data-cancel]'))box.remove()});box.addEventListener('submit',ev=>{ev.preventDefault();if(!ta.value.trim())return;c.replies=c.replies||[];c.replies.push(make(ta.value));render();notify('回复已发布')})}else if(action==='delete'){remove(id);render();notify('评论已删除')}});
+  $('#sortBtn').addEventListener('click',()=>{newest=!newest;$('#sortBtn').textContent=newest?'最新发布 ↓':'最早发布 ↑';if(!newest)comments.sort((a,b)=>a.time-b.time);render()});
+  $('#resetBtn').addEventListener('click',()=>{if(!confirm('确定清空所有本地评论吗？'))return;comments=[];render();notify('本地评论已清空')});
+  render();
+})();
+</script>
+</body>
+</html>
